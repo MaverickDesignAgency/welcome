@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maverick Design Agency — Making brands stand out</title>
+  <meta name="description" content="Maverick Design Agency — We make brands stand out with visuals that convert. UI/UX, Branding, Social Creatives, Packaging." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep indigo */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c3aed;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg) 0%, #071026 100%);
+      color: #e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:60;backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(9,14,25,0.6), rgba(9,14,25,0.2));
+      border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+    .nav{max-width:1100px;margin:0 auto;padding:18px 22px;display:flex;align-items:center;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 6px 18px rgba(124,58,237,0.18)}
+    .nav-links{margin-left:auto;display:flex;gap:14px;align-items:center}
+    .nav-links a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+    .nav-links a.cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:0 8px 30px rgba(7,13,30,0.6)}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:36px auto;padding:36px 22px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:28px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+    .kicker{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.08));color:var(--accent);font-weight:700;font-size:13px}
+    h1{font-size:34px;margin:14px 0 10px}
+    p.lead{color:var(--muted);margin:0 0 20px;font-size:16px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:0 10px 30px rgba(6,182,212,0.06)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .stats{display:flex;gap:18px;margin-top:18px}
+    .stat{background:var(--glass);padding:10px 14px;border-radius:12px}
+    .stat b{display:block;font-size:18px}
+    /* Right column preview */
+    .preview{position:relative;border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .mock{height:420px;border-radius:10px;overflow:hidden;background-image:linear-gradient(135deg, rgba(124,58,237,0.12), rgba(6,182,212,0.05));display:flex;flex-direction:column}
+    .mock .top{display:flex;align-items:center;gap:12px;padding:14px}
+    .dot{height:10px;width:10px;border-radius:50%;background:#ff6b6b}
+    .mock .image{flex:1;background-image:url('https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/20251118_1805141706756214790166365.jpg?w=768');background-size:cover;background-position:center}
+
+    /* Services */
+    section{max-width:1100px;margin:18px auto;padding:22px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .service h3{margin:8px 0 6px}
+    .service p{color:var(--muted);font-size:14px}
+
+    /* Portfolio carousel */
+    .portfolio{display:flex;gap:12px;align-items:center}
+    .carousel{display:flex;overflow:hidden;padding:8px;border-radius:12px}
+    .shot{min-width:280px;height:180px;border-radius:10px;margin-right:12px;background-size:cover;background-position:center;flex-shrink:0}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .test{padding:16px;border-radius:12px;background:linear-gradient(180deg,var(--glass),transparent);border:1px solid rgba(255,255,255,0.02)}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .form input,.form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .form .small{color:var(--muted);font-size:13px;margin-bottom:10px}
+
+    footer{max-width:1100px;margin:24px auto;padding:22px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Utilities */
+    .center{display:flex;align-items:center;justify-content:center}
+    .badge{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+    @media (max-width:600px){
+      h1{font-size:26px}
+      .logo{width:40px;height:40px}
+    }
+
+    /* Simple reveal animation */
+    .reveal{opacity:0;transform:translateY(14px);transition:all 600ms cubic-bezier(.2,.9,.26,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* tiny floating blob */
+    .blob{position:absolute;right:-60px;top:-40px;width:300px;height:300px;border-radius:50%;filter:blur(36px);opacity:0.25;background:radial-gradient(circle at 30% 30%,var(--accent),transparent 30%),radial-gradient(circle at 70% 70%,var(--accent-2),transparent 30%);pointer-events:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" id="logo">
+          <!-- replaced initials with provided logo image, kept .logo container and styles -->
+          <img src="https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/img-20250108-wa00405273032540170039736.jpg?w=768" alt="Maverick Logo" style="width:100%;height:100%;border-radius:8px;object-fit:cover" />
+        </div>
+        <div>
+          <div style="font-weight:800">Maverick Design</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Make your brand stand out</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact" class="cta">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card reveal">
+        <span class="kicker">Creative Studio</span>
+        <h1>We make brands <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;">stand out</span> with visuals that sell.</h1>
+        <p class="lead">Maverick Design Agency crafts bold brand systems, high-converting landing visuals, social shorts, and packaging that make customers stop scrolling and buy.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="main-cta">Get a free quick audit</button>
+          <button class="btn btn-ghost" id="watch-case">See few sample projects</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><div style="font-size:12px;color:var(--muted)">Brands helped</div><b>120+</b></div>
+          <div class="stat"><div style="font-size:12px;color:var(--muted)">Avg conversion lift</div><b>+38%</b></div>
+          <div class="stat"><div style="font-size:12px;color:var(--muted)">Fast delivery</div><b>5–12 days</b></div>
+        </div>
+      </div>
+
+      <aside class="preview reveal">
+        <div class="blob"></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+          <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white">A</div>
+          <div>
+            <div style="font-weight:700">Featured: "AYA"</div>
+            <div style="font-size:13px;color:var(--muted)">Visual Branding E-flyer</div>
+          </div>
+        </div>
+        <div class="mock">
+          <div class="top"><div class="dot"></div><div style="font-weight:700">AYA Cleaning Service</div></div>
+          <div class="image"></div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;align-items:center">
+          <div style="font-size:13px;color:var(--muted)">Delivered in 6 days • 3 concepts</div>
+          <div><button class="btn btn-ghost" id="view-case">View projects</button></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="services">
+      <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div>
+          <div class="badge">What we do</div>
+          <h2 style="margin:8px 0 0">Services built to convert</h2>
+        </div>
+        <div style="color:var(--muted);font-size:14px">We accept briefs via WhatsApp or Email • Follow us on X for more</div>
+      </div>
+
+      <div class="services">
+        <div class="service reveal">
+          <div style="font-size:22px">Brand identity</div>
+          <h3>Logo, system & guidelines</h3>
+          <p>Create a recognisable brand that works based on your core values.</p>
+        </div>
+        <div class="service reveal">
+          <div style="font-size:22px">Conversion visuals</div>
+          <h3>E-Flyers, banners, thumbnails, Landing hero etc</h3>
+          <p>Designs crafted with psychological triggers & eye flow to lift conversions.</p>
+        </div>
+        <div class="service reveal">
+          <div style="font-size:22px">Packaging</div>
+          <h3>T-shirt designs, Product labels etc</h3>
+          <p>We make your brand identity stand out and you sell with confidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div style="max-width:1100px;margin:0 auto;padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div class="badge">Our Work</div>
+            <h2 style="margin:8px 0 0">Selected projects</h2>
+          </div>
+          <div style="color:var(--muted);font-size:14px">Want view of more projects? Ask via WhatsApp or Email.</div>
+        </div>
+
+        <div class="portfolio reveal">
+          <div class="carousel" id="carousel">
+            <div class="shot" style="background-image:url('https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/20251118_1805141706756214790166365.jpg?w=768');"></div>
+            <div class="shot" style="background-image:url('https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/20251118_1805525623123239284732058.jpg?w=768');"></div>
+            <div class="shot" style="background-image:url('https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/img-20251119-wa0013352663368197802322.jpg?w=768');"></div>
+            <div class="shot" style="background-image:url('https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/img-20251119-wa00151503879082290290911.jpg?w=768');"></div>
+            <div class="shot" style="background-image:url('https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/img-20251119-wa0018192152763089283703.jpg ');"></div>
+            <div class="shot" style="background-image:url('https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/20251118_1805298278216577717742021.jpg?w=768');"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" style="padding:22px">
+      <div style="max-width:1100px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div class="badge">Social proof</div>
+            <h2 style="margin:8px 0 0">Happy customers</h2>
+          </div>
+        </div>
+        <div class="testimonials reveal">
+          <div class="test">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+              <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700">NE</div>
+              <div>
+                <div style="font-weight:700">Nana E. — Founder, AYA Cleaning Service</div>
+                <div style="font-size:13px;color:var(--muted)">"Their visuals doubled our launch conversions in 2 weeks."</div>
+              </div>
+            </div>
+            <p style="color:var(--muted);font-size:14px">"Maverick redesigned our brand visuals and strategy. The results were immediate higher CTRs and an eye-catching Visuals."</p>
+          </div>
+
+          <div class="test">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+              <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700">AS</div>
+              <div>
+                <div style="font-weight:700">A. Sarpong — CEO, StudioOps</div>
+                <div style="font-size:13px;color:var(--muted)">"Fast, professional and great at strategy-first design."</div>
+              </div>
+            </div>
+            <p style="color:var(--muted);font-size:14px">"We saw a 41% uplift in conversions after they optimized our ad visuals and landing hero."</p>
+          </div>
+
+          <div class="test">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+              <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700">L</div>
+              <div>
+                <div style="font-weight:700">Lizzy — Ceo, LYZZ Bakes & More</div>
+                <div style="font-size:13px;color:var(--muted)">"Creative, Beautiful and Jaw-dropping designs"</div>
+              </div>
+            </div>
+            <p style="color:var(--muted);font-size:14px">"The design is very beautiful and i love it"</p>
+          </div>
+
+          <div class="test">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+              <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700">D</div>
+              <div>
+                <div style="font-weight:700">Dalila — Ceo, Dal's Trusted Imports</div>
+                <div style="font-size:13px;color:var(--muted)">"Amazing Designs And Work"</div>
+              </div>
+            </div>
+            <p style="color:var(--muted);font-size:14px">"Awwn I really love them. They really look beautiful"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" style="padding:22px">
+      <div style="max-width:1100px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div class="badge">Pricing</div>
+            <h2 style="margin:8px 0 0">Simple packages plan — transparent delivery</h2>
+          </div>
+          <div style="color:var(--muted);font-size:14px">Custom quotes available — reach out with your brief.</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="background:var(--card);padding:18px;border-radius:12px;min-width:220px;border:1px solid rgba(255,255,255,0.02)">
+            <div style="font-weight:800">Casual</div>
+            <div style="color:var(--muted);font-size:14px">For Quick One Time Design</div>
+            <div style="margin-top:12px;font-weight:800">Contact us via WhatsApp</div>
+            <div style="margin-top:10px;color:var(--muted);font-size:13px">Logo or E-Flyers or socials(Simple, Classic and Premium Choices) • <br>Send a Dm to discuss what will work best for your brand.</div>
+            <a href="https://wa.link/7evk3g"><button class="btn btn-primary" style="margin-top:12px">Get One Time Design</button></a>
+          </div>
+
+          <div style="background:var(--card);padding:18px;border-radius:12px;min-width:220px;border:1px solid rgba(255,255,255,0.02)">
+            <div style="font-weight:800">Starter</div>
+            <div style="color:var(--muted);font-size:14px">For new brands • quick identity</div>
+            <div style="margin-top:12px;font-weight:800">$80</div>
+            <div style="margin-top:10px;color:var(--muted);font-size:13px">Logo + basic guide + 3 socials or E-flyers • 3 concepts</div>
+            <button class="btn btn-primary" style="margin-top:12px" onclick="openContact('Starter')">Get Starter</button>
+          </div>
+
+          <div style="background:var(--card);padding:18px;border-radius:12px;min-width:220px;border:1px solid rgba(255,255,255,0.02)">
+            <div style="font-weight:800">Growth</div>
+            <div style="color:var(--muted);font-size:14px">Conversion visuals & social</div>
+            <div style="margin-top:12px;font-weight:800">$130</div>
+            <div style="margin-top:10px;color:var(--muted);font-size:13px">Landing hero(optional) + 4 socials or E-flyers + socials(banner) • 2 rounds</div>
+            <button class="btn btn-primary" style="margin-top:12px" onclick="openContact('Growth')">Get Growth</button>
+          </div>
+
+          <div style="background:var(--card);padding:18px;border-radius:12px;min-width:220px;border:1px solid rgba(255,255,255,0.02)">
+            <div style="font-weight:800">Premium</div>
+            <div style="color:var(--muted);font-size:14px">Full identity & packaging</div>
+            <div style="margin-top:12px;font-weight:800">$250</div>
+            <div style="margin-top:10px;color:var(--muted);font-size:13px">Strategy, identity, packaging & touch-ups + Everything in "Get Growth" plan</div>
+            <button class="btn btn-primary" style="margin-top:12px" onclick="openContact('Premium')">Get Premium</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding:22px">
+      <div style="max-width:1100px;margin:0 auto">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div class="badge">Connect</div>
+            <h2 style="margin:8px 0 0">Send a brief — or ping us on WhatsApp</h2>
+            <div style="color:var(--muted);font-size:14px">We respond within 24 hours (business days).</div>
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="form">
+            <div class="small">Prefer WhatsApp? Click the "start chat on WhatsApp" button  — we accept briefs as messages or attachments.</div>
+            <label style="display:block;margin-bottom:8px">Your name</label>
+            <input id="name" placeholder="Jane Doe" />
+            <label style="display:block;margin:8px 0 8px">Email</label>
+            <input id="email" placeholder="hello@yourbrand.com" />
+            <label style="display:block;margin:8px 0 8px">Brief / message</label>
+            <textarea id="message" rows="5" placeholder="Tell us about the project, timelines and budget (optional)"></textarea>
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <button class="btn btn-primary" id="send-email">Send via Email</button>
+              <button class="btn btn-ghost" id="download-brief">Download brief (PDF)</button>
+            </div>
+          </div>
+
+          <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <img src="https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/whatsappchat612407901763121922.jpg?w=768" alt="WhatsApp logo" style="width:16%;height:16%;border-radius:8px;object-fit:cover" />
+              <div>
+                <div style="font-weight:700">Message us on WhatsApp</div>
+                <div style="font-size:13px;color:var(--muted)">Fastest way to start a project</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <button class="btn btn-primary" id="whatsapp-btn">Start chat on WhatsApp</button>
+              <a id="x-link" href="https://x.com/design_maverick?s=09" style="color:var(--muted);font-size:14px;display:inline-flex;align-items:center;gap:8px">
+                <img src="https://onlinegigs5.wordpress.com/wp-content/uploads/2025/11/21stcenturyschools-baltimore7080735264094981938.jpg?w=768" alt="X logo" style="height:18px;width:auto;display:inline-block;filter:brightness(1.4) contrast(1.1)"/>
+                <span>Follow us on X</span>
+              </a>
+              <div style="margin-top:8px;color:var(--muted);font-size:13px">Or email: <a id="email-link" href="mailto:maverickdesign28@gmail.com">maverickdesign28@gmail.com</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Maverick Design Agency — All rights reserved.</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="font-size:13px;color:var(--muted)">Follow on X</div>
+      <div style="font-size:13px;color:var(--muted)">•</div>
+      <div style="font-size:13px;color:var(--muted)"></div>
+    </div>
+  </footer>
+
+  <script>
+    // Small helpers & initial state
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Intersection observer for reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Carousel autoscroll
+    const carousel = document.getElementById('carousel');
+    if(carousel){
+      let pos = 0;
+      setInterval(()=>{
+        pos = (pos + 288) % (carousel.scrollWidth - carousel.clientWidth + 288);
+        carousel.scrollTo({left: pos, behavior:'smooth'});
+      },3500);
+    }
+
+    // Buttons actions
+    function openContact(plan){
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+      const body = encodeURIComponent((message.value||'Hi — I would like to enquire about the '+(plan||'package')+' package.\n\nMy name: '+(name.value||'')+'\nEmail: '+(email.value||'')+'\n\nBrief: '+(message.value||'') ));
+      // Default email (updated)
+      window.location.href = 'mailto:maverickdesign28@gmail.com?subject=' + encodeURIComponent('New enquiry — '+(plan||'Package')) + '&body=' + body;
+    }
+    window.openContact = openContact;
+
+    document.getElementById('main-cta').addEventListener('click', ()=>{
+      // quick audit modal: open contact prefilled
+      document.getElementById('message').value = 'Hi MDA  — I want a free quick audit for my brand visuals. Please advise next steps.';
+      document.getElementById('email').focus();
+      window.scrollTo({top:document.getElementById('contact').offsetTop - 20, behavior:'smooth'});
+    });
+
+    document.getElementById('watch-case').addEventListener('click', ()=>{
+      window.scrollTo({top:document.getElementById('work').offsetTop - 20, behavior:'smooth'});
+    });
+    document.getElementById('view-case').addEventListener('click', ()=>{
+      window.scrollTo({top:document.getElementById('work').offsetTop - 20, behavior:'smooth'});
+    });
+
+    // WhatsApp button - opens with prefilled message. Replace phone with your business number.
+    const whatsappBtn = document.getElementById('whatsapp-btn');
+    const whatsappNumber = '+233577204077'; // <-- updated WhatsApp number (E.164)
+    whatsappBtn.addEventListener('click', ()=>{
+      const name = encodeURIComponent(document.getElementById('name').value || '');
+      const msg = encodeURIComponent('Hello Maverick Design Agency— I would like to start a project. My name: '+name+' — Brief: '+(document.getElementById('message').value||''));
+      const url = 'https://wa.me/' + whatsappNumber.replace(/[^0-9]/g,'') + '?text=' + msg;
+      window.open(url, '_blank');
+    });
+
+    // Send email button
+    document.getElementById('send-email').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value || '';
+      const email = document.getElementById('email').value || '';
+      const message = document.getElementById('message').value || '';
+      const subject = encodeURIComponent('New project enquiry — ' + (name || 'no-name'));
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = 'mailto:maverickdesign28@gmail.com?subject=' + subject + '&body=' + body;
+    });
+
+    // Download brief (creates a simple text file). If you want PDF generation, replace with server-side or library.
+    document.getElementById('download-brief').addEventListener('click', ()=>{
+      const name = document.getElementById('name').value || 'No name';
+      const email = document.getElementById('email').value || 'No email';
+      const message = document.getElementById('message').value || 'No message';
+      const content = 'Brief from: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      const blob = new Blob([content], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'maverick-brief.txt'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    // Tiny progressive enhancement: allow customizing logo initials if provided by site owner
+    function setLogoInitials(str){ if(!str) return; document.getElementById('logo').textContent = str; }
+    // Example: setLogoInitials('MD');
+
+    // Small accessibility: keyboard focus outline
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Tab') document.documentElement.style.scrollBehavior='smooth'; });
+
+    // Replace X (Twitter) + email links if owner customizes global config
+    // Owner can edit these anchors by editing ID values: 'x-link' and 'email-link'
+  </script>
+</body>
+</html>
